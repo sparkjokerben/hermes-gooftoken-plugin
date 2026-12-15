@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "hermes-gooftoken-plugin",
+  "projectType": "library",
+  "tags": ["type:python", "scope:plugin"],
+  "targets": {
+    "test": {
+      "command": "python3 -m unittest discover -s tests",
+      "options": { "cwd": "packages/hermes-gooftoken-plugin" }
+    },
+    "lint": {
+      "command": "python3 -m compileall -q plugins tests",
+      "options": { "cwd": "packages/hermes-gooftoken-plugin" }
+    },
+    "verify": {
+      "dependsOn": ["test", "lint"]
+    }
+  },
+  "release": {
+    "version": {
+      "versionActions": "./tools/release/version-actions.cjs"
+    }
+  }
+}

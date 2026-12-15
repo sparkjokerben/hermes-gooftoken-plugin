@@ -1,0 +1,71 @@
+name: Release
+
+# Release hermes-gooftoken-plugin from its public mirror repository on a
+# vX.Y.Z tag pushed by the monorepo sync workflow. The package's
+# repository.url points at this repository, so npm trusted publishing (OIDC)
+# can accept the publish.
+on:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write # GitHub Release
+  id-token: write # npm trusted publishing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+
+      - name: Ensure npm supports trusted publishing
+        run: |
+          npm install -g npm@latest
+          npm --version
+
+      - name: Python compile and tests
+        run: |
+          python3 -m compileall -q plugins tests
+          python3 -m unittest discover -s tests
+
+      - name: Clean Python bytecode
+        run: find plugins tests -type d -name __pycache__ -prune -exec rm -rf {} +
+
+      - name: Publish to npm
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${VERSION#v}"
+          if npm view "hermes-gooftoken-plugin@${version}" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
+            echo "hermes-gooftoken-plugin@${version} is already published."
+          else
+            npm publish --access public --registry=https://registry.npmjs.org/
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists."
+          else
+            gh release create "$VERSION" \
+              --verify-tag \
+              --title "$VERSION" \
+              --notes "Release $VERSION of hermes-gooftoken-plugin. Install from this repository at tag $VERSION following README: copy plugins/model-providers/gooftoken and plugins/gooftoken under ~/.hermes/plugins/ and run \`hermes plugins enable gooftoken\`, or use \`hermes plugins install sparkjokerben/hermes-gooftoken-plugin#plugins/... --ref <40-character commit SHA of tag $VERSION>\`."
+          fi
