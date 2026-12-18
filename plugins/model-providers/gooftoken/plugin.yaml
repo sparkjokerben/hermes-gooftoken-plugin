@@ -1,6 +1,6 @@
 name: gooftoken-provider
 kind: model-provider
-version: 0.1.1
+version: 0.1.2
 description: Experimental GoofToken model provider — device-code sign-in, provisioned API key, model catalog and account usage
 author: GoofToken
 requires_hermes: ">=1.0.4"

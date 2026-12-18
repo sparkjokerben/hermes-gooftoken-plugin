@@ -1,6 +1,6 @@
 name: gooftoken
 kind: backend
-version: 0.1.1
+version: 0.1.2
 description: Experimental GoofToken commands and web-search backend — device login, usage, model catalog and gt-search
 author: GoofToken
 requires_hermes: ">=1.0.4"

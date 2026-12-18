@@ -1,6 +1,6 @@
 {
   "name": "hermes-gooftoken-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Experimental Hermes Agent plugin for GoofToken: device login, API key provisioning, quota, model catalog and web search.",
   "license": "Apache-2.0",
   "repository": {

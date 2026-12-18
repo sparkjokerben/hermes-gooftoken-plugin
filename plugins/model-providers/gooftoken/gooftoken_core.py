@@ -33,7 +33,7 @@ DEFAULT_INTERVAL_SECONDS = 5
 DEFAULT_EXPIRES_IN_SECONDS = 600
 DEFAULT_TIMEOUT_SECONDS = 15.0
 SEARCH_TIMEOUT_SECONDS = 30.0
-USER_AGENT = "hermes-gooftoken-plugin/0.1.1"
+USER_AGENT = "hermes-gooftoken-plugin/0.1.2"
 
 _urlopen = urllib.request.urlopen
 
