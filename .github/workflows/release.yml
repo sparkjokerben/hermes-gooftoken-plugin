@@ -1,9 +1,5 @@
 name: Release
 
-# Release hermes-gooftoken-plugin from its public mirror repository on a
-# vX.Y.Z tag pushed by the monorepo sync workflow. The package's
-# repository.url points at this repository, so npm trusted publishing (OIDC)
-# can accept the publish.
 on:
   push:
     tags:
@@ -14,8 +10,8 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write # GitHub Release
-  id-token: write # npm trusted publishing
+  contents: write
+  id-token: write
 
 jobs:
   release:

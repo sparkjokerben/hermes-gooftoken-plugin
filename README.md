@@ -133,9 +133,9 @@ hermes gooftoken logout
 
 ## 限制与版本要求
 
-- 实验性支持（Experimental）：已在 Hermes Agent `v1.0.4` 上完成本地 mock 实机验证（`plugins validate`/`doctor`、CLI、`/gooftoken`、provider 注册、凭据池、额度、模型目录与搜索）；真实生产网关端到端未执行，可能随 Hermes 版本变化。
+- 真实生产网关端到端未执行。本地 mock 已覆盖 `plugins validate`/`doctor`、CLI、`/gooftoken`、provider 注册、凭据池、额度、模型目录与搜索。
 - 仅针对 `v1.0.4`（2026-12-14）校验；更早版本可能缺少 `ProviderProfile` 的 `registry_auth_type`/`account_status`/`model_setup_flow`/`picker_catalog`/`disconnect_account` 等钩子。清单声明 `requires_hermes: ">=1.0.4"`。
-- 本插件不实现远控、不提供 `web_extract`、不自动安装依赖。
+- 不提供 `web_extract`，也不自动安装依赖。
 - provision 接口返回 404 时需改用 Hermes 凭据池/`GOOFTOKEN_API_KEY`；不要使用会进入命令历史的 `--api-key`。
 - 登录/刷新/额度/搜索均访问 `https://www.gooftoken.cloud` 与网关 `https://code.gooftoken.cloud`；默认 OIDC `client_id` 为 `hermes-gooftoken-plugin`（provision 使用同名 AI API Key），可用 `GOOFTOKEN_ISSUER` / `GOOFTOKEN_GATEWAY` / `GOOFTOKEN_CLIENT_ID` 覆盖（http 仅允许 loopback）。
 - Hermes `v1.0.4` 中 `hermes plugins disable gooftoken-provider` 会因裸名别名把通用插件 `gooftoken` 一并禁用；禁用 provider 后需重新执行 `hermes plugins enable gooftoken`。
@@ -147,4 +147,4 @@ cd packages/hermes-gooftoken-plugin
 python3 -m unittest discover -s tests -v
 ```
 
-测试不访问网络、不触碰真实 `~/.hermes`（每个用例使用临时 `HERMES_HOME`），覆盖：设备轮询（pending/slow_down/denied/expired）、刷新/吊销、provision 解析与重试、模型分组/推荐档位、额度解析与 `AccountUsageSnapshot` 映射、搜索请求与结果解析、凭据池写入（不打印 Key）、token 状态文件 0600、`/gooftoken` 与 CLI、provider/通用插件注册及清单校验。
+测试使用本地 mock 与临时 `HERMES_HOME`，不访问网络，也不触碰真实 `~/.hermes`。

@@ -759,7 +759,6 @@ class GoofTokenPluginTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 1)
         with mock.patch.object(core, "fetch_models", return_value=make_models(core)):
             handler("models")
-        # Cached catalog is served without a new network call.
         self.assertEqual(len(self.general_bridge._models_cache["models"]), 4)
 
         response = core.SearchResponse(
@@ -793,7 +792,6 @@ class GoofTokenPluginTests(unittest.TestCase):
         self.assertIn("Waiting for GoofToken approval", pending)
         self.assertIn("CODE-1", pending)
 
-        # --wait loops until approval; patch sleep so the pending poll does not wait.
         with mock.patch.object(core, "start_device_authorization", return_value=device), \
              mock.patch.object(
                  core, "poll_device_token",

@@ -1,9 +1,3 @@
-"""Hermes-facing bridge shared by both GoofToken plugin directories.
-
-Only public Hermes plugin seams are imported (lazily where possible):
-``agent.credential_pool``, ``agent.account_usage``, ``hermes_cli.config``,
-``hermes_cli.auth_constants`` and ``hermes_constants``.
-"""
 
 from __future__ import annotations
 

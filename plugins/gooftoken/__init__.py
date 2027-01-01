@@ -1,9 +1,3 @@
-"""GoofToken general plugin for Hermes Agent.
-
-Registers the GoofToken web-search backend and the ``/gooftoken`` slash command
-plus ``hermes gooftoken`` CLI tree. The model provider lives in the sibling
-``model-providers/gooftoken`` plugin.
-"""
 
 from __future__ import annotations
 

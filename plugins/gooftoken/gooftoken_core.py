@@ -1,8 +1,3 @@
-"""Pure-stdlib GoofToken client used by the Hermes plugin components.
-
-The canonical copy lives in ``plugins/model-providers/gooftoken/gooftoken_core.py``;
-``plugins/gooftoken/gooftoken_core.py`` must stay byte-identical (tests enforce it).
-"""
 
 from __future__ import annotations
 
@@ -33,7 +28,7 @@ DEFAULT_INTERVAL_SECONDS = 5
 DEFAULT_EXPIRES_IN_SECONDS = 600
 DEFAULT_TIMEOUT_SECONDS = 15.0
 SEARCH_TIMEOUT_SECONDS = 30.0
-USER_AGENT = "hermes-gooftoken-plugin/0.1.4"
+USER_AGENT = "hermes-gooftoken-plugin/0.1.5"
 
 _urlopen = urllib.request.urlopen
 
@@ -1060,7 +1055,6 @@ def default_state_path() -> Path:
 
 
 class StateStore:
-    """Atomic JSON state file with 0600 permissions; holds pending login only."""
 
     def __init__(self, path: Optional[Path] = None) -> None:
         self.path = Path(path) if path is not None else default_state_path()

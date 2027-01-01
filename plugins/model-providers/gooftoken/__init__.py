@@ -1,10 +1,3 @@
-"""GoofToken model-provider plugin for Hermes Agent.
-
-Registers the ``gooftoken`` ProviderProfile at import time (the model-provider
-plugin contract). Credentials live in Hermes' credential pool: device login
-exchanges the OIDC token for a provisioned GoofToken API key and stores it as a
-pooled ``api_key`` credential.
-"""
 
 from __future__ import annotations
 
