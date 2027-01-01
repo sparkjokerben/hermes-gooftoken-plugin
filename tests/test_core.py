@@ -87,8 +87,8 @@ OK_PROVISION = {
             "tier_code": "pro",
             "tier_name": "Pro",
         },
-        "gateway": {"base_url": "https://code.gooftoken.cloud", "models_path": "/v1/models"},
-        "search": {"provider": "deepseek-official", "base_url": "https://code.gooftoken.cloud/v1"},
+        "gateway": {"base_url": "https://code.gooftoken.com", "models_path": "/v1/models"},
+        "search": {"provider": "deepseek-official", "base_url": "https://code.gooftoken.com/v1"},
         "api_key": {"id": 12, "name": "hermes-gooftoken-plugin", "value": "sk-secret-test", "reused": True},
     },
 }
@@ -182,8 +182,8 @@ class OidcTests(unittest.TestCase):
                     {
                         "device_code": "dev-1",
                         "user_code": "ABCD-EFGH",
-                        "verification_uri": "https://www.gooftoken.cloud/device",
-                        "verification_uri_complete": "https://www.gooftoken.cloud/device?code=ABCD-EFGH",
+                        "verification_uri": "https://www.gooftoken.com/device",
+                        "verification_uri_complete": "https://www.gooftoken.com/device?code=ABCD-EFGH",
                         "expires_in": 600,
                         "interval": 5,
                     }
@@ -202,15 +202,15 @@ class OidcTests(unittest.TestCase):
             device = core.start_device_authorization()
             tokens = core.poll_device_token(device.device_code)
         self.assertEqual(device.user_code, "ABCD-EFGH")
-        self.assertEqual(device.verification_uri_complete, "https://www.gooftoken.cloud/device?code=ABCD-EFGH")
+        self.assertEqual(device.verification_uri_complete, "https://www.gooftoken.com/device?code=ABCD-EFGH")
         first = opener.requests[0]
-        self.assertEqual(first.full_url, "https://www.gooftoken.cloud/oidc/oauth2/device_authorization")
+        self.assertEqual(first.full_url, "https://www.gooftoken.com/oidc/oauth2/device_authorization")
         self.assertEqual(first.get_method(), "POST")
         form1 = core.urllib.parse.parse_qs(opener.body(first))
         self.assertEqual(form1["client_id"], ["hermes-gooftoken-plugin"])
         self.assertEqual(form1["scope"], ["openid profile email offline_access"])
         second = opener.requests[1]
-        self.assertEqual(second.full_url, "https://www.gooftoken.cloud/oidc/oauth2/token")
+        self.assertEqual(second.full_url, "https://www.gooftoken.com/oidc/oauth2/token")
         form2 = core.urllib.parse.parse_qs(opener.body(second))
         self.assertEqual(form2["grant_type"], ["urn:ietf:params:oauth:grant-type:device_code"])
         self.assertEqual(form2["device_code"], ["dev-1"])
@@ -270,15 +270,15 @@ class ProvisionTests(unittest.TestCase):
         with mock.patch.object(core, "_urlopen", opener):
             result = core.provision_account("oidc-token")
         request = opener.requests[0]
-        self.assertEqual(request.full_url, "https://www.gooftoken.cloud/api/v1/dsh/account/provision")
+        self.assertEqual(request.full_url, "https://www.gooftoken.com/api/v1/dsh/account/provision")
         self.assertEqual(request.get_method(), "POST")
         self.assertEqual(FakeOpener.header(request, "Authorization"), "Bearer oidc-token")
         self.assertEqual(FakeOpener.body(request), "{}")
         self.assertEqual(result.account.user_id, 7)
         self.assertEqual(result.account.email, "u@example.com")
         self.assertEqual(result.account.tier_name, "Pro")
-        self.assertEqual(result.gateway_base_url, "https://code.gooftoken.cloud")
-        self.assertEqual(result.search_base_url, "https://code.gooftoken.cloud/v1")
+        self.assertEqual(result.gateway_base_url, "https://code.gooftoken.com")
+        self.assertEqual(result.search_base_url, "https://code.gooftoken.com/v1")
         self.assertEqual(result.api_key.id, 12)
         self.assertEqual(result.api_key.value, "sk-secret-test")
         self.assertTrue(result.api_key.reused)

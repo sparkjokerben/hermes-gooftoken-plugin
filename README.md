@@ -137,7 +137,7 @@ hermes gooftoken logout
 - 仅针对 `v1.0.4`（2026-12-14）校验；更早版本可能缺少 `ProviderProfile` 的 `registry_auth_type`/`account_status`/`model_setup_flow`/`picker_catalog`/`disconnect_account` 等钩子。清单声明 `requires_hermes: ">=1.0.4"`。
 - 不提供 `web_extract`，也不自动安装依赖。
 - provision 接口返回 404 时需改用 Hermes 凭据池/`GOOFTOKEN_API_KEY`；不要使用会进入命令历史的 `--api-key`。
-- 登录/刷新/额度/搜索均访问 `https://www.gooftoken.cloud` 与网关 `https://code.gooftoken.cloud`；默认 OIDC `client_id` 为 `hermes-gooftoken-plugin`（provision 使用同名 AI API Key），可用 `GOOFTOKEN_ISSUER` / `GOOFTOKEN_GATEWAY` / `GOOFTOKEN_CLIENT_ID` 覆盖（http 仅允许 loopback）。
+- 登录/刷新/额度/搜索均访问 `https://www.gooftoken.com` 与网关 `https://code.gooftoken.com`；默认 OIDC `client_id` 为 `hermes-gooftoken-plugin`（provision 使用同名 AI API Key），可用 `GOOFTOKEN_ISSUER` / `GOOFTOKEN_GATEWAY` / `GOOFTOKEN_CLIENT_ID` 覆盖（http 仅允许 loopback）。
 - Hermes `v1.0.4` 中 `hermes plugins disable gooftoken-provider` 会因裸名别名把通用插件 `gooftoken` 一并禁用；禁用 provider 后需重新执行 `hermes plugins enable gooftoken`。
 
 ## 测试

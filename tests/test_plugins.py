@@ -69,8 +69,8 @@ def make_usage(core_mod, *, five_hour=False):
 def make_provision(core_mod, key="sk-secret-test"):
     return core_mod.ProvisionResult(
         account=core_mod.ProvisionedAccount(7, "u@example.com", "User", "pro", "Pro"),
-        gateway_base_url="https://code.gooftoken.cloud",
-        search_base_url="https://code.gooftoken.cloud/v1",
+        gateway_base_url="https://code.gooftoken.com",
+        search_base_url="https://code.gooftoken.com/v1",
         api_key=core_mod.ProvisionedKey(12, "hermes-gooftoken-plugin", key, True),
     )
 
@@ -377,7 +377,7 @@ class GoofTokenPluginTests(unittest.TestCase):
         self.assertEqual(profile.env_vars, ("GOOFTOKEN_API_KEY",))
         self.assertEqual(profile.auth_type, "oauth_device_code")
         self.assertEqual(profile.registry_auth_type, "api_key")
-        self.assertEqual(profile.base_url, "https://code.gooftoken.cloud/v1")
+        self.assertEqual(profile.base_url, "https://code.gooftoken.com/v1")
         self.assertEqual(profile.api_mode, "chat_completions")
         for hook in (
             "auth_handler",
@@ -411,8 +411,8 @@ class GoofTokenPluginTests(unittest.TestCase):
         core = self.provider_core
         bridge = self.provider_bridge
         device = core.DeviceAuthorization(
-            "dev-1", "ABCD-EFGH", "https://www.gooftoken.cloud/device",
-            "https://www.gooftoken.cloud/device?code=ABCD-EFGH", 600, 5,
+            "dev-1", "ABCD-EFGH", "https://www.gooftoken.com/device",
+            "https://www.gooftoken.com/device?code=ABCD-EFGH", 600, 5,
         )
         errors = [
             core.GoofTokenError("OIDC_FAILED", "pending", oauth_error="authorization_pending"),
@@ -435,12 +435,12 @@ class GoofTokenPluginTests(unittest.TestCase):
         self.assertEqual(entry.provider, "gooftoken")
         self.assertEqual(entry.auth_type, "api_key")
         self.assertEqual(entry.access_token, "sk-secret-test")
-        self.assertEqual(entry.base_url, "https://code.gooftoken.cloud/v1")
+        self.assertEqual(entry.base_url, "https://code.gooftoken.com/v1")
         self.assertEqual(entry.source, "manual:gooftoken_device")
         meta = entry.extra["gooftoken"]
         self.assertEqual(meta["account"]["email"], "u@example.com")
         self.assertEqual(meta["oidc"]["refresh_token"], "oidc-rt")
-        self.assertEqual(meta["search_base_url"], "https://code.gooftoken.cloud/v1")
+        self.assertEqual(meta["search_base_url"], "https://code.gooftoken.com/v1")
         state = bridge._store().read()
         self.assertNotIn("pending_login", state)
         state_path = Path(self.tmp.name) / "plugin-data" / "gooftoken" / "state.json"
@@ -464,11 +464,11 @@ class GoofTokenPluginTests(unittest.TestCase):
     def test_device_login_hooks_and_poll_states(self):
         core = self.provider_core
         bridge = self.provider_bridge
-        device = core.DeviceAuthorization("dev-1", "CODE-1", "https://www.gooftoken.cloud/device", "", 600, 5)
+        device = core.DeviceAuthorization("dev-1", "CODE-1", "https://www.gooftoken.com/device", "", 600, 5)
         with mock.patch.object(core, "start_device_authorization", return_value=device):
             start = self.provider.start_device_login()
         self.assertEqual(start["user_code"], "CODE-1")
-        self.assertEqual(start["verification_url"], "https://www.gooftoken.cloud/device")
+        self.assertEqual(start["verification_url"], "https://www.gooftoken.com/device")
         self.assertEqual(start["expires_in"], 600)
         self.assertEqual(start["interval"], 5)
         self.assertEqual(start["state"]["device_code"], "dev-1")
@@ -550,11 +550,11 @@ class GoofTokenPluginTests(unittest.TestCase):
         bridge = self.provider_bridge
         credential = {
             "api_key": "sk-secret-test",
-            "gateway_base_url": "https://code.gooftoken.cloud",
-            "search_base_url": "https://code.gooftoken.cloud/v1",
+            "gateway_base_url": "https://code.gooftoken.com",
+            "search_base_url": "https://code.gooftoken.com/v1",
             "account": {"user_id": 7, "email": "u@example.com", "name": "User", "tier_code": "pro", "tier_name": "Pro"},
             "api_key_meta": {"id": 12, "name": "hermes-gooftoken-plugin", "reused": True},
-            "oidc": {"refresh_token": "rt-old", "issuer": "https://www.gooftoken.cloud", "client_id": "hermes-gooftoken-plugin"},
+            "oidc": {"refresh_token": "rt-old", "issuer": "https://www.gooftoken.com", "client_id": "hermes-gooftoken-plugin"},
         }
         bridge._save_credential(credential)
         args = SimpleNamespace(provider="gooftoken", sub=None, target=None, no_browser=True)
@@ -619,8 +619,8 @@ class GoofTokenPluginTests(unittest.TestCase):
         usage = make_usage(core, five_hour=True)
         credential = {
             "api_key": "sk-key",
-            "gateway_base_url": "https://code.gooftoken.cloud",
-            "search_base_url": "https://code.gooftoken.cloud/v1",
+            "gateway_base_url": "https://code.gooftoken.com",
+            "search_base_url": "https://code.gooftoken.com/v1",
             "account": {"email": "u@example.com"},
             "api_key_meta": {},
             "oidc": {"refresh_token": "rt"},
@@ -689,7 +689,7 @@ class GoofTokenPluginTests(unittest.TestCase):
             {"title": "B", "url": "https://b.example", "description": "", "position": 2},
         ])
         request = opener.requests[0]
-        self.assertEqual(request.full_url, "https://code.gooftoken.cloud/v1/messages")
+        self.assertEqual(request.full_url, "https://code.gooftoken.com/v1/messages")
         self.assertEqual(request.get_header("Authorization"), "Bearer sk-env-test")
         self.assertEqual(json.loads(FakeOpener.body(request))["model"], "gt-search")
 
@@ -723,13 +723,13 @@ class GoofTokenPluginTests(unittest.TestCase):
         self.assertIn("Usage: /gooftoken", handler("bogus"))
 
         device = core.DeviceAuthorization(
-            "dev-1", "CODE-1", "https://www.gooftoken.cloud/device",
-            "https://www.gooftoken.cloud/device?code=CODE-1", 600, 5,
+            "dev-1", "CODE-1", "https://www.gooftoken.com/device",
+            "https://www.gooftoken.com/device?code=CODE-1", 600, 5,
         )
         with mock.patch.object(core, "start_device_authorization", return_value=device):
             started = handler("login")
         self.assertIn("CODE-1", started)
-        self.assertIn("https://www.gooftoken.cloud/device?code=CODE-1", started)
+        self.assertIn("https://www.gooftoken.com/device?code=CODE-1", started)
         self.assertIn("pending_login", bridge._store().read())
 
         with mock.patch.object(core, "poll_device_token", return_value=core.TokenSet("at", "rt")), \
@@ -781,7 +781,7 @@ class GoofTokenPluginTests(unittest.TestCase):
     def test_slash_login_wait_and_poll_pending(self):
         core = self.general_core
         handler = self.general_module._command_handler
-        device = core.DeviceAuthorization("dev-1", "CODE-1", "https://www.gooftoken.cloud/device", "", 600, 1)
+        device = core.DeviceAuthorization("dev-1", "CODE-1", "https://www.gooftoken.com/device", "", 600, 1)
         with mock.patch.object(core, "start_device_authorization", return_value=device):
             handler("login")
         with mock.patch.object(
@@ -814,7 +814,7 @@ class GoofTokenPluginTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("not signed in", output)
 
-        device = core.DeviceAuthorization("dev-1", "CODE-1", "https://www.gooftoken.cloud/device", "", 600, 5)
+        device = core.DeviceAuthorization("dev-1", "CODE-1", "https://www.gooftoken.com/device", "", 600, 5)
         with mock.patch.object(core, "start_device_authorization", return_value=device):
             args = parser.parse_args(["login", "--no-wait"])
             code, output = self.run_output(handler, args)
@@ -848,8 +848,8 @@ class GoofTokenPluginTests(unittest.TestCase):
         bridge = self.provider_bridge
         credential = {
             "api_key": "sk-very-secret",
-            "gateway_base_url": "https://code.gooftoken.cloud",
-            "search_base_url": "https://code.gooftoken.cloud/v1",
+            "gateway_base_url": "https://code.gooftoken.com",
+            "search_base_url": "https://code.gooftoken.com/v1",
             "account": {"email": "secret@example.com", "tier_name": "Pro"},
             "api_key_meta": {"id": 9, "name": "my-key"},
             "oidc": {"refresh_token": "rt-secret"},

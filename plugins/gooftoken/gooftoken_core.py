@@ -13,8 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Mapping, Optional
 
-GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud"
-GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud"
+GOOFTOKEN_ISSUER = "https://www.gooftoken.com"
+GOOFTOKEN_GATEWAY = "https://code.gooftoken.com"
 GOOFTOKEN_CLIENT_ID = "hermes-gooftoken-plugin"
 GOOFTOKEN_SEARCH_MODEL = "gt-search"
 GOOFTOKEN_SCOPES = ("openid", "profile", "email", "offline_access")
@@ -28,7 +28,7 @@ DEFAULT_INTERVAL_SECONDS = 5
 DEFAULT_EXPIRES_IN_SECONDS = 600
 DEFAULT_TIMEOUT_SECONDS = 15.0
 SEARCH_TIMEOUT_SECONDS = 30.0
-USER_AGENT = "hermes-gooftoken-plugin/0.1.5"
+USER_AGENT = "hermes-gooftoken-plugin/0.1.6"
 
 _urlopen = urllib.request.urlopen
 
